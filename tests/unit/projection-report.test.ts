@@ -47,7 +47,7 @@ describe("accessible graph projection report", () => {
     };
     const report = buildAccessibleProjectionMarkdown(dataset, { viewMode: "3d" });
 
-    expect(report).toContain("notes/fixture.md#claim");
+    expect(report).toContain("notes/fixture.md\\#claim");
     expect(report).toContain("fingerprint 1234567890ab");
     expect(report).not.toContain("PRIVATE QUOTE THAT MUST NOT BE COPIED");
     expect(report).toContain("este relatório não revalida as fontes");
