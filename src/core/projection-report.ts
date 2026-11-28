@@ -21,7 +21,7 @@ function plain(value: unknown): string {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/\\/g, "\\\\")
-    .replace(/([\x60*_{}\[\]()#+!|])/g, "\\$1");
+    .replace(/([\x60*_{}\x5b\x5d()#+!|])/g, "\\$1");
 }
 
 function axisValue(value: number | undefined, axis: SemanticAxisConfig, axesEnabled: boolean): string {
