@@ -1,3 +1,9 @@
+## Unreleased — Spatial Projection Bridge
+
+- relatório acessível Markdown sob demanda, com alvos semânticos, filtros ativos, relações declaradas e referências armazenadas sem cópia de citações;
+- exportação local e text-first preserva GraphDataset 1.1, eixo Z em leitura 2D e estado de apresentação sem inferir causalidade;
+- README orienta demo e separa projeção textual acessível do renderer visual.
+
 ## Unreleased — Second Mind 0.4 · Knowledge Compiler
 
 - Compilação determinística de wiki cumulativa gerenciada com revisão por página, stale, backlinks, log, rollback e readback local.

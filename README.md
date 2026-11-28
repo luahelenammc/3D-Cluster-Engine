@@ -2,6 +2,8 @@
 
 Uma engine web genérica para visualizar, explorar e editar grafos 3D organizados por clusters. O renderer recebe um snapshot mutável; o dataset canônico permanece separado, validado, migrável e exportável.
 
+[**Abrir a engine**](https://luahelenammc.github.io/3D-Cluster-Engine/) · [**Explorar o dataset de demonstração**](https://luahelenammc.github.io/3D-Cluster-Engine/?dataset=demo) · [Instalação local](#quick-start) · [Contrato do grafo](docs/DATA_CONTRACT.md)
+
 ## Second Mind 0.4 · Knowledge Compiler
 
 O [Knowledge Compiler](docs/SECOND_MIND_04.md) adiciona wiki derivada cumulativa, revisão seletiva, memória de retomada, busca BM25 e vetores Ollama locais opcionais, temporalidade revisada, vault Obsidian com round-trip somente da nota humana e ferramentas MCP stdio somente leitura. O `GraphDataset 1.1`, o renderer e os controles de consentimento não mudam. O compilador não sintetiza semanticamente o corpus inteiro sem evidências.
@@ -56,6 +58,7 @@ Importações manuais continuam locais. Carregar um JSON pelo navegador não o a
 - normalização explícita de formatos externos e migração 1.0 → 1.1;
 - importação de JSON canônico, split JSON, CSV e bundle Marble;
 - exportação para JSON canônico com validação antes da serialização;
+- relatório textual acessível em Markdown, com eixos semânticos, filtros ativos, relações declaradas e referências de evidência armazenadas;
 - registry público, seletor de projetos e URLs compartilháveis por dataset;
 - layout live, hybrid e baked;
 - autosave local, undo/redo, temas e painéis responsivos.
@@ -128,15 +131,15 @@ Documentação completa:
 
 ## Pipeline externo → interno
 
-```text
-formato externo
-  → adapter
-  → draft permissivo
-  → normalização e relatório de migração
-  → GraphDataset canônico 1.1
-  → GraphStore
-  → RuntimeGraph clonado
-  → renderer
+```mermaid
+flowchart TB
+  source["Arquivo ou dataset externo"] --> adapter["Adapter e validação"]
+  adapter --> canonical["GraphDataset canônico 1.1"]
+  canonical --> store["GraphStore · estado soberano"]
+  store --> runtime["RuntimeGraph · snapshot clonado"]
+  runtime --> view3d["Renderer 3D"]
+  runtime --> view2d["Projeção 2D · Z preservado"]
+  canonical --> report["JSON ou relatório acessível em Markdown"]
 ```
 
 O renderer nunca recebe o objeto canônico original. `GraphStore.getRuntimeSnapshot()` clona nós e links, calcula `semanticTarget` e só então entrega o corpo mutável à biblioteca gráfica.
@@ -204,9 +207,9 @@ Acima do envelope desktop, a validação emite warnings. Acima da fronteira de s
 ## Limitações atuais
 
 - edição de cluster e link existente está disponível na store, mas a interface prioriza criar links e editar nós;
-- importação ZIP e screenshot export ainda não entram nesta fase;
+- importação ZIP e captura de screenshot exportada ainda não entram nesta fase; o relatório textual é uma projeção separada;
 - a fixture Marble real não é redistribuída;
-- acessibilidade do espaço 3D é parcial e compensada por busca, filtros e inspector textual;
+- acessibilidade do espaço 3D segue parcial; busca, filtros, inspector, projeção 2D e relatório textual oferecem rotas complementares;
 - guias geométricos 3D completos para os eixos ainda podem ser adicionados;
 - datasets acima do envelope declarado exigem QA em hardware-alvo.
 

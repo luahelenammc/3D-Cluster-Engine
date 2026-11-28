@@ -3,6 +3,7 @@
 import { FormEvent, lazy, Suspense, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { clusterColor } from "../core/colors";
 import { computeSemanticTargets, resolveSemanticAxes } from "../core/spatial";
+import { buildAccessibleProjectionMarkdown } from "../core/projection-report";
 import type { AxisDimension, GraphDataset, GraphLink, GraphNode, GraphViewMode, RuntimeGraph, SemanticAxisConfig, SemanticAxisSource, ValidationIssue } from "../core/types";
 import { importFiles, downloadDataset } from "../data/adapters";
 import { GraphStore } from "../data/graph-store";
@@ -244,6 +245,7 @@ export default function ClusterEngine() {
           <button onClick={() => fileRef.current?.click()}>Importar</button>
           <input ref={fileRef} className="sr-only" type="file" multiple accept=".json,.csv" onChange={(event) => handleFiles(Array.from(event.target.files || []))} />
           <button onClick={() => downloadDataset(dataset)}>Exportar</button>
+          <button className="icon-button" type="button" title="Baixar relatório textual acessível em Markdown" aria-label="Baixar relatório textual acessível em Markdown" onClick={() => { try { const report = buildAccessibleProjectionMarkdown(dataset, { viewMode, visibleNodeIds: visibleGraph.nodes.map((node) => node.id), visibleLinkIds: visibleGraph.links.map((link) => link.id), visibleClusterIds: [...visibleClusters], visibleLinkTypes: [...visibleTypes], selectedNodeId: selectedId, knowledgeMode, highlightedLinkIds: knowledgeLinkIds, lodActive }); const blob = new Blob([report], { type: "text/markdown;charset=utf-8" }); const url = URL.createObjectURL(blob); const anchor = document.createElement("a"); const slug = dataset.meta.id.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9_-]+/gi, "-").replace(/^-+|-+$/g, "") || "grafo"; anchor.href = url; anchor.download = `${slug}-mapa-textual.md`; document.body.append(anchor); anchor.click(); anchor.remove(); window.setTimeout(() => URL.revokeObjectURL(url), 1000); setToast({ type: "ok", message: "Relatório acessível preparado para download." }); } catch (error) { setToast({ type: "error", message: error instanceof Error ? error.message : "Não foi possível gerar o relatório." }); } }}>≡</button>
           <button className="icon-button" disabled={!store.canUndo()} onClick={() => store.undo()} aria-label="Desfazer">↶</button>
           <button className="icon-button" disabled={!store.canRedo()} onClick={() => store.redo()} aria-label="Refazer">↷</button>
           <button onClick={() => { if (simulation === "paused") graphApi.current?.resume(); else graphApi.current?.pause(); }}>{simulation === "paused" ? "Retomar" : "Pausar"}</button>

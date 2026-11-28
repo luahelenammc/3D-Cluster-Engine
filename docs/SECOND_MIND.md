@@ -63,6 +63,12 @@ The example environment contains placeholders, not a real secret. Keep real API 
 
 The 2D/3D control changes only the renderer projection. In 2D, the renderer receives cloned runtime nodes with rendered `z = 0`; semantic Z remains available to the tooltip and inspector. The canonical node positions and axis configuration are unchanged. Baking layout is disabled while in 2D to prevent accidental loss of Z. The selected view preference is stored locally.
 
+### Text-first projection report
+
+The toolbar's list icon downloads an accessible Markdown report from the current canonical graph and visible filters. It groups nodes by cluster, lists declared relations, exports the semantic axis targets calculated over the complete graph, and carries stored source locators and fingerprints from `metadata.secondMind.evidence` without copying source quotes or validating the source again. A 2D report keeps Z as a semantic value while stating that the visible plane is XY. It also records the selection, filters, view mode and active Knowledge Engine layer when present. The report is generated locally on explicit request; no dataset is uploaded. Review downloaded content before sharing because imported graphs may contain private labels or references. Spatial proximity remains a layout projection, not evidence or causality.
+
+This is an application-specific adapter under the vendor-neutral visual semantics in [Moon Source's Visual Semantic Projection guide](https://github.com/luahelenammc/Moon-Source/blob/b5a0df7dba2bdbccd57799140a73012d5ee57af7/docs/CONVERSATION_NATIVE_VISUAL_EXPLANATION.md); it does not change the graph schema or renderer contract.
+
 ## Temporal graph history
 
 Snapshots are local and capped at 50 per dataset. They retain a copy of canonical `GraphDataset` 1.1 and a semantic state hash. Runtime node positions are excluded from semantic hashing and node diffs; axis mapping is included because it declares spatial meaning. The History tab previews node/link/cluster additions, removals and changes plus dataset metadata, axes and extensions before restoring. A restore first records the current graph, then commits the selected snapshot through the undoable store.
