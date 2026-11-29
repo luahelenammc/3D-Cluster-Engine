@@ -4,6 +4,8 @@ Uma engine web genérica para visualizar, explorar e editar grafos 3D organizado
 
 [**Abrir a engine**](https://luahelenammc.github.io/3D-Cluster-Engine/) · [**Explorar o dataset de demonstração**](https://luahelenammc.github.io/3D-Cluster-Engine/?dataset=demo) · [Instalação local](#quick-start) · [Contrato do grafo](docs/DATA_CONTRACT.md)
 
+**Explorando o ecossistema de IA Moon?** Comece pelo [Bootstrap de Configuração Personalizada de IA](https://github.com/luahelenammc/Moon-Cortex/blob/main/AI_ECOSYSTEM_BOOTSTRAP.md), que apresenta as quatro arquiteturas públicas e recomenda os componentes mais úteis com base no contexto realmente disponível sobre você.
+
 ## Second Mind 0.4 · Knowledge Compiler
 
 O [Knowledge Compiler](docs/SECOND_MIND_04.md) adiciona wiki derivada cumulativa, revisão seletiva, memória de retomada, busca BM25 e vetores Ollama locais opcionais, temporalidade revisada, vault Obsidian com round-trip somente da nota humana e ferramentas MCP stdio somente leitura. O `GraphDataset 1.1`, o renderer e os controles de consentimento não mudam. O compilador não sintetiza semanticamente o corpus inteiro sem evidências.
